@@ -537,12 +537,17 @@ function TextSection({
 // Logoo
 
 function LogoUploadLink({ onLogoSelect }) {
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   const handleOpenLogoWindow = () => {
     // Navega a la página de agregar logo en la misma ventana
-    navigate("/agregar-logo");
+    // navigate("/agregar-logo");
+
+    window.open(
+    "https://customer-order-screen.onrender.com/personalizador",
+  );
   };
+
 
   return (
     <div className="col-span-2 flex flex-col items-center gap-3">
@@ -564,7 +569,7 @@ function LogoUploadLink({ onLogoSelect }) {
         "
       >
         <ArrowUpTrayIcon className="w-4 h-4 " />
-        <p className="ml-2">UPLOAD</p>
+        <p className="ml-2">UPLOAD ce</p>
       </button>
     </div>
   );
