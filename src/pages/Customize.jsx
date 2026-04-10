@@ -61,7 +61,7 @@ export default function Customize() {
       
       {/* Sidebar */}
       <div className="w-full lg:w-auto lg:flex lg:flex-col lg:items-center lg:justify-center">
-        <section className="w-full lg:w-140 h-auto lg:h-95 px-4 lg:px-0">
+        <section className="w-full lg:w-140  lg:sticky lg:top-6 self-start px-4">
           <Sidebar
             colors={colors}
             setColors={setColors}

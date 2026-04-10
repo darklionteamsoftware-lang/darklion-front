@@ -56,7 +56,7 @@ export default function Shirt2D({
       {/* IMAGEN GRANDE */}
       <div className="flex flex-col items-center gap-1">
         <p className="text-sm font-semibold text-gray-600">{selectedLabel}</p>
-        <div className="bg-white rounded-lg shadow-md border border-gray-200">
+        <div className="bg-white/50 rounded-lg shadow-md border border-gray-200">
           {selectedImage ? (
             <img
               src={selectedImage}
@@ -116,12 +116,12 @@ export default function Shirt2D({
           </div>
         )}
 
-        {/* Miniatura ATRÁS */}
+        {/* Miniatura ESPALDA */}
         {shirtImageBack && (
           <div
-            onClick={() => handleImageClick(shirtImageBack, "ATRÁS")}
+            onClick={() => handleImageClick(shirtImageBack, "ESPALDA")}
             className={`cursor-pointer rounded-lg border-2 transition-all ${
-              selectedLabel === "ATRÁS"
+              selectedLabel === "ESPALDA"
                 ? "border-purple-600 shadow-lg"
                 : "border-gray-300 hover:border-purple-400"
             }`}
@@ -129,9 +129,9 @@ export default function Shirt2D({
             <img
               src={shirtImageBack}
               className="w-20 h-20 object-cover rounded"
-              alt="Miniatura Atrás"
+              alt="Miniatura ESPALDA"
             />
-            <p className="text-xs text-center mt-1 font-semibold">ATRÁS</p>
+            <p className="text-xs text-center mt-1 font-semibold">ESPALDA</p>
           </div>
         )}
 

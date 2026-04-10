@@ -93,28 +93,20 @@ export default function SelectedData() {
     imageLeftSleeve,
     imageRightSleeve,
   ) => {
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve) => {
       const canvas = document.createElement("canvas");
       const ctx = canvas.getContext("2d");
 
-      // Dimensiones de cada imagen individual
       const imageWidth = 500;
       const imageHeight = 500;
 
-      // Configurar canvas para 2x2 grid
       canvas.width = imageWidth * 2;
       canvas.height = imageHeight * 2;
 
-      // Fondo blanco
-      ctx.fillStyle = "white";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      // Cargar y dibujar las 4 imágenes
-      let imagesLoaded = 0;
       const images = [
         { data: imageFront, x: 0, y: 0, label: "Frente" },
         { data: imageLeftSleeve, x: imageWidth, y: 0, label: "Manga Izq." },
-        { data: imageBack, x: 0, y: imageHeight, label: "Atrás" },
+        { data: imageBack, x: 0, y: imageHeight, label: "Espalda" },
         {
           data: imageRightSleeve,
           x: imageWidth,
@@ -123,40 +115,64 @@ export default function SelectedData() {
         },
       ];
 
-      images.forEach((img) => {
-        const imgElement = new Image();
-        imgElement.crossOrigin = "anonymous";
+      const drawImages = () => {
+        let imagesLoaded = 0;
 
-        imgElement.onload = () => {
-          // Dibujar imagen
-          ctx.drawImage(imgElement, img.x, img.y, imageWidth, imageHeight);
+        images.forEach((img) => {
+          const imgElement = new Image();
+          imgElement.crossOrigin = "anonymous";
 
-          // Dibujar etiqueta
-          ctx.fillStyle = "black";
-          ctx.font = "16px Arial";
-          ctx.fillText(img.label, img.x + 10, img.y + 25);
+          imgElement.onload = () => {
+            ctx.drawImage(imgElement, img.x, img.y, imageWidth, imageHeight);
 
-          imagesLoaded++;
-          if (imagesLoaded === 4) {
-            // Convertir canvas a blob
-            canvas.toBlob((blob) => {
-              resolve(blob);
-            }, "image/png");
-          }
-        };
+            ctx.fillStyle = "black";
+            ctx.font = "bold 18px Arial";
+            ctx.fillText(img.label, img.x + 15, img.y + 30);
 
-        imgElement.onerror = () => {
-          imagesLoaded++;
-          if (imagesLoaded === 4) {
-            // Si hay error en alguna imagen, continuar de todas formas
-            canvas.toBlob((blob) => {
-              resolve(blob);
-            }, "image/png");
-          }
-        };
+            imagesLoaded++;
 
-        imgElement.src = img.data;
-      });
+            if (imagesLoaded === images.length) {
+              canvas.toBlob((blob) => {
+                resolve(blob);
+              }, "image/png");
+            }
+          };
+
+          imgElement.onerror = () => {
+            imagesLoaded++;
+
+            if (imagesLoaded === images.length) {
+              canvas.toBlob((blob) => {
+                resolve(blob);
+              }, "image/png");
+            }
+          };
+
+          imgElement.src = img.data;
+        });
+      };
+
+      // Fondo blanco
+      ctx.fillStyle = "white";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Marca de agua
+      const bgImage = new Image();
+      bgImage.src = MarcaAgua;
+
+      bgImage.onload = () => {
+        ctx.save();
+        ctx.globalAlpha = 0.15;
+        ctx.drawImage(bgImage, 0, 0, canvas.width, canvas.height);
+        ctx.restore();
+
+        drawImages();
+      };
+
+      // Si falla la marca de agua, igual continuar
+      bgImage.onerror = () => {
+        drawImages();
+      };
     });
   };
 

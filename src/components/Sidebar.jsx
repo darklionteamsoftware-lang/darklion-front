@@ -569,7 +569,7 @@ function LogoUploadLink({ onLogoSelect }) {
         "
       >
         <ArrowUpTrayIcon className="w-4 h-4 " />
-        <p className="ml-2">UPLOAD ce</p>
+        <p className="ml-2">UPLOAD</p>
       </button>
     </div>
   );
