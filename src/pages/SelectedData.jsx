@@ -388,300 +388,321 @@ export default function SelectedData() {
                 )}
               </div>
 
-              <div>
-                <ul className="space-y-2 text-xs">
+              <ul className="space-y-2 text-xs">
+                <li>
+                  <strong>Tela:</strong> {design.fabricType || "—"}
+                </li>
+
+                <li>
+                  <strong>Diseño Global:</strong>{" "}
+                  {design.design ? (
+                    <img
+                      src={design.design}
+                      alt="design"
+                      className="w-12 h-12 inline"
+                    />
+                  ) : (
+                    "—"
+                  )}
+                </li>
+
+                {design.material && design.material !== "lisa" && (
                   <li>
-                    <strong>Tela:</strong> {design.fabricType || "—"}
+                    <strong>Textura:</strong> {design.material}
+                    <div className="mt-1 flex flex-wrap gap-1">
+                      {design.textureZones &&
+                        Object.entries(design.textureZones)
+                          .filter(([_, active]) => active)
+                          .map(([zone, _]) => (
+                            <span
+                              key={zone}
+                              className="px-1.5 py-0.5 bg-purple-200 text-purple-800 rounded-md text-[10px] uppercase font-bold"
+                            >
+                              {zone.replace("_", " ")}
+                            </span>
+                          ))}
+                    </div>
                   </li>
-
-                  <li>
-                    <strong>Diseño Global:</strong>{" "}
-                    {design.design ? (
-                      <img
-                        src={design.design}
-                        alt="design"
-                        className="w-12 h-12 inline"
-                      />
-                    ) : (
-                      "—"
-                    )}
-                  </li>
-                </ul>
-              </div>
-
-              {/* DISEÑOS POR PARTE */}
-              {design.designs &&
-                (design.designs.torso?.visible ||
-                  design.designs.back?.visible ||
-                  design.designs.manga_izquierda?.visible ||
-                  design.designs.manga_derecha?.visible ||
-                  design.designs.collar?.visible) && (
-                  <div>
-                    <h3 className="font-bold text-lg mb-3">
-                      Diseños por Parte
-                    </h3>
-
-                    <ul className="space-y-2 text-xs">
-                      {design.designs.torso?.visible && (
-                        <li>
-                          <strong>Frente:</strong>{" "}
-                          {design.designs.torso?.design ? (
-                            <img
-                              src={design.designs.torso.design}
-                              alt="design-torso"
-                              className="w-12 h-12 inline"
-                            />
-                          ) : (
-                            "—"
-                          )}
-                        </li>
-                      )}
-
-                      {design.designs.back?.visible && (
-                        <li>
-                          <strong>Espalda:</strong>{" "}
-                          {design.designs.back?.design ? (
-                            <img
-                              src={design.designs.back.design}
-                              alt="design-back"
-                              className="w-12 h-12 inline"
-                            />
-                          ) : (
-                            "—"
-                          )}
-                        </li>
-                      )}
-
-                      {design.designs.manga_izquierda?.visible && (
-                        <li>
-                          <strong>Manga Izquierda:</strong>{" "}
-                          {design.designs.manga_izquierda?.design ? (
-                            <img
-                              src={design.designs.manga_izquierda.design}
-                              alt="design-left-sleeve"
-                              className="w-12 h-12 inline"
-                            />
-                          ) : (
-                            "—"
-                          )}
-                        </li>
-                      )}
-
-                      {design.designs.manga_derecha?.visible && (
-                        <li>
-                          <strong>Manga Derecha:</strong>{" "}
-                          {design.designs.manga_derecha?.design ? (
-                            <img
-                              src={design.designs.manga_derecha.design}
-                              alt="design-right-sleeve"
-                              className="w-12 h-12 inline"
-                            />
-                          ) : (
-                            "—"
-                          )}
-                        </li>
-                      )}
-
-                      {design.designs.collar?.visible && (
-                        <li>
-                          <strong>Cuello:</strong>{" "}
-                          {design.designs.collar?.design ? (
-                            <img
-                              src={design.designs.collar.design}
-                              alt="design-collar"
-                              className="w-12 h-12 inline"
-                            />
-                          ) : (
-                            "—"
-                          )}
-                        </li>
-                      )}
-                    </ul>
-                  </div>
                 )}
+              </ul>
+            
 
-              {/* COLORES */}
-              <div>
-                <h3 className="font-bold text-lg mb-3">Colores</h3>
+            {/* DISEÑOS POR PARTE */}
+            {design.designs &&
+              (design.designs.torso?.visible ||
+                design.designs.back?.visible ||
+                design.designs.manga_izquierda?.visible ||
+                design.designs.manga_derecha?.visible ||
+                design.designs.collar?.visible) && (
+                <div>
+                  <h3 className="font-bold text-lg mb-3">
+                    Diseños por Parte
+                  </h3>
 
-                <ul className="space-y-2 text-xs">
-                  <li>
-                    <strong>Cuerpo:</strong>{" "}
-                    {design.colors?.torso ? (
-                      <span
-                        className="inline-block w-6 h-6 rounded border border-gray-300 ml-1"
-                        style={{ backgroundColor: design.colors.torso }}
-                        title={design.colors.torso}
-                      />
-                    ) : (
-                      "—"
+                  <ul className="space-y-2 text-xs">
+                    {design.designs.torso?.visible && (
+                      <li>
+                        <strong>Frente:</strong>{" "}
+                        {design.designs.torso?.design ? (
+                          <img
+                            src={design.designs.torso.design}
+                            alt="design-torso"
+                            className="w-12 h-12 inline"
+                          />
+                        ) : (
+                          "—"
+                        )}
+                      </li>
                     )}
-                  </li>
 
-                  <li>
-                    <strong>Espalda:</strong>{" "}
-                    {design.colors?.back ? (
-                      <span
-                        className="inline-block w-6 h-6 rounded border border-gray-300 ml-1"
-                        style={{ backgroundColor: design.colors.back }}
-                        title={design.colors.back}
-                      />
-                    ) : (
-                      "—"
+                    {design.designs.back?.visible && (
+                      <li>
+                        <strong>Espalda:</strong>{" "}
+                        {design.designs.back?.design ? (
+                          <img
+                            src={design.designs.back.design}
+                            alt="design-back"
+                            className="w-12 h-12 inline"
+                          />
+                        ) : (
+                          "—"
+                        )}
+                      </li>
                     )}
-                  </li>
 
-                  <li>
-                    <strong>Manga Izquierda:</strong>{" "}
-                    {design.colors?.manga_izquierda ? (
-                      <span
-                        className="inline-block w-6 h-6 rounded border border-gray-300 ml-1"
-                        style={{
-                          backgroundColor: design.colors.manga_izquierda,
-                        }}
-                        title={design.colors.manga_izquierda}
-                      />
-                    ) : (
-                      "—"
+                    {design.designs.manga_izquierda?.visible && (
+                      <li>
+                        <strong>Manga Izquierda:</strong>{" "}
+                        {design.designs.manga_izquierda?.design ? (
+                          <img
+                            src={design.designs.manga_izquierda.design}
+                            alt="design-left-sleeve"
+                            className="w-12 h-12 inline"
+                          />
+                        ) : (
+                          "—"
+                        )}
+                      </li>
                     )}
-                  </li>
 
-                  <li>
-                    <strong>Manga Derecha:</strong>{" "}
-                    {design.colors?.manga_derecha ? (
-                      <span
-                        className="inline-block w-6 h-6 rounded border border-gray-300 ml-1"
-                        style={{ backgroundColor: design.colors.manga_derecha }}
-                        title={design.colors.manga_derecha}
-                      />
-                    ) : (
-                      "—"
+                    {design.designs.manga_derecha?.visible && (
+                      <li>
+                        <strong>Manga Derecha:</strong>{" "}
+                        {design.designs.manga_derecha?.design ? (
+                          <img
+                            src={design.designs.manga_derecha.design}
+                            alt="design-right-sleeve"
+                            className="w-12 h-12 inline"
+                          />
+                        ) : (
+                          "—"
+                        )}
+                      </li>
                     )}
-                  </li>
 
-                  <li>
-                    <strong>Cuello:</strong>{" "}
-                    {design.colors?.collar ? (
-                      <span
-                        className="inline-block w-6 h-6 rounded border border-gray-300 ml-1"
-                        style={{ backgroundColor: design.colors.collar }}
-                        title={design.colors.collar}
-                      />
-                    ) : (
-                      "—"
+                    {design.designs.collar?.visible && (
+                      <li>
+                        <strong>Cuello:</strong>{" "}
+                        {design.designs.collar?.design ? (
+                          <img
+                            src={design.designs.collar.design}
+                            alt="design-collar"
+                            className="w-12 h-12 inline"
+                          />
+                        ) : (
+                          "—"
+                        )}
+                      </li>
                     )}
-                  </li>
-                </ul>
-              </div>
+                  </ul>
+                </div>
+              )}
 
-              {/* COLORES DE TEXTO (Nombre y Número) */}
-              <div>
-                <h3 className="font-bold text-lg mb-3">Colores de Texto</h3>
+            {/* COLORES */}
+            <div>
+              <h3 className="font-bold text-lg mb-3">Colores</h3>
 
-                <ul className="space-y-2 text-xs">
-                  <li>
-                    <strong>Color Nombre:</strong>{" "}
-                    {design.nameColor ? (
-                      <span
-                        className="inline-block w-6 h-6 rounded border border-gray-300 ml-1"
-                        style={{ backgroundColor: design.nameColor }}
-                        title={design.nameColor}
-                      />
-                    ) : (
-                      "—"
-                    )}
-                  </li>
+              <ul className="space-y-2 text-xs">
+                <li>
+                  <strong>Cuerpo:</strong>{" "}
+                  {design.colors?.torso ? (
+                    <span
+                      className="inline-block w-6 h-6 rounded border border-gray-300 ml-1"
+                      style={{ backgroundColor: design.colors.torso }}
+                      title={design.colors.torso}
+                    />
+                  ) : (
+                    "—"
+                  )}
+                </li>
 
-                  <li>
-                    <strong>Fuente Nombre:</strong> {design.nameFont || "—"}
-                  </li>
+                <li>
+                  <strong>Espalda:</strong>{" "}
+                  {design.colors?.back ? (
+                    <span
+                      className="inline-block w-6 h-6 rounded border border-gray-300 ml-1"
+                      style={{ backgroundColor: design.colors.back }}
+                      title={design.colors.back}
+                    />
+                  ) : (
+                    "—"
+                  )}
+                </li>
 
-                  <li>
-                    <strong>Color Número:</strong>{" "}
-                    {design.numberColor ? (
-                      <span
-                        className="inline-block w-6 h-6 rounded border border-gray-300 ml-1"
-                        style={{ backgroundColor: design.numberColor }}
-                        title={design.numberColor}
-                      />
-                    ) : (
-                      "—"
-                    )}
-                  </li>
+                <li>
+                  <strong>Manga Izquierda:</strong>{" "}
+                  {design.colors?.manga_izquierda ? (
+                    <span
+                      className="inline-block w-6 h-6 rounded border border-gray-300 ml-1"
+                      style={{
+                        backgroundColor: design.colors.manga_izquierda,
+                      }}
+                      title={design.colors.manga_izquierda}
+                    />
+                  ) : (
+                    "—"
+                  )}
+                </li>
 
-                  <li>
-                    <strong>Fuente Número:</strong> {design.numberFont || "—"}
-                  </li>
-                </ul>
-              </div>
+                <li>
+                  <strong>Manga Derecha:</strong>{" "}
+                  {design.colors?.manga_derecha ? (
+                    <span
+                      className="inline-block w-6 h-6 rounded border border-gray-300 ml-1"
+                      style={{ backgroundColor: design.colors.manga_derecha }}
+                      title={design.colors.manga_derecha}
+                    />
+                  ) : (
+                    "—"
+                  )}
+                </li>
 
-              {/* BOTONES */}
-              <button
-                onClick={handleEdit}
-                className="w-full mt-4 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition"
-              >
-                Editar Uniforme
-              </button>
+                <li>
+                  <strong>Cuello:</strong>{" "}
+                  {design.colors?.collar ? (
+                    <span
+                      className="inline-block w-6 h-6 rounded border border-gray-300 ml-1"
+                      style={{ backgroundColor: design.colors.collar }}
+                      title={design.colors.collar}
+                    />
+                  ) : (
+                    "—"
+                  )}
+                </li>
+              </ul>
+            </div>
 
-              <button
-                onClick={() => setShowContactForm(true)}
-                className="w-full px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition"
-              >
-                Enviar Uniforme
-              </button>
-            </nav>
-          </aside>
+            {/* COLORES DE TEXTO (Nombre y Número) */}
+            <div>
+              <h3 className="font-bold text-lg mb-3">Colores de Texto</h3>
 
-          <main className="relative z-10 w-full md:flex-1 flex flex-col items-center p-2 md:p-5 md:order-2">
-            {/* Camisa personalizada 2D */}
-            <section className="w-full flex flex-col items-center justify-center grow">
-              <div className="h-auto md:h-100 flex items-center justify-center">
-                <Shirt2D
-                  colors={design.colors}
-                  modelo={modelo}
-                  shirtImage={design.shirtImage}
-                  shirtImageBack={design.shirtImageBack}
-                  shirtImageLeftSleeve={design.shirtImageLeftSleeve}
-                  shirtImageRightSleeve={design.shirtImageRightSleeve}
-                />
-              </div>
-            </section>
+              <ul className="space-y-2 text-xs">
+                <li>
+                  <strong>Color Nombre:</strong>{" "}
+                  {design.nameColor ? (
+                    <span
+                      className="inline-block w-6 h-6 rounded border border-gray-300 ml-1"
+                      style={{ backgroundColor: design.nameColor }}
+                      title={design.nameColor}
+                    />
+                  ) : (
+                    "—"
+                  )}
+                </li>
 
-            {/* Botón para editar */}
-          </main>
-        </>
-      )}
+                <li>
+                  <strong>Fuente Nombre:</strong> {design.nameFont || "—"}
+                </li>
 
-      {/* VISTA 2: Formulario de Contacto */}
-      {showContactForm && (
-        <>
-          <ContactForm
-            data={contactData}
-            onChange={handleContactChange}
-            onCancel={() => setShowContactForm(false)}
-            onSubmit={handleSendUniform}
-            sending={sending}
-            fieldErrors={fieldErrors}
-          />
+                <li>
+                  <strong>Color Número:</strong>{" "}
+                  {design.numberColor ? (
+                    <span
+                      className="inline-block w-6 h-6 rounded border border-gray-300 ml-1"
+                      style={{ backgroundColor: design.numberColor }}
+                      title={design.numberColor}
+                    />
+                  ) : (
+                    "—"
+                  )}
+                </li>
 
-          {/* Main Content - Shirt Models Display */}
-          <main className="relative z-10 w-full md:flex-1 flex flex-col items-center p-2 md:p-5">
-            {/* Camisa personalizada 2D */}
-            <section className="w-full flex flex-col items-center justify-center grow">
-              <div className="h-auto md:h-100 flex items-center justify-center">
-                <Shirt2D
-                  colors={design.colors}
-                  modelo={modelo}
-                  shirtImage={design.shirtImage}
-                  shirtImageBack={design.shirtImageBack}
-                  shirtImageLeftSleeve={design.shirtImageLeftSleeve}
-                  shirtImageRightSleeve={design.shirtImageRightSleeve}
-                />
-              </div>
-            </section>
-          </main>
-        </>
-      )}
-    </section>
+                <li>
+                  <strong>Fuente Número:</strong> {design.numberFont || "—"}
+                </li>
+              </ul>
+            </div>
+
+            {/* BOTONES */}
+            <button
+              onClick={handleEdit}
+              className="w-full mt-4 px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition"
+            >
+              Editar Uniforme
+            </button>
+
+            <button
+              onClick={() => setShowContactForm(true)}
+              className="w-full px-4 py-2 bg-green-600 hover:bg-green-700 text-white font-semibold rounded-lg transition"
+            >
+              Enviar Uniforme
+            </button>
+          </nav>
+        </aside>
+
+      <main className="relative z-10 w-full md:flex-1 flex flex-col items-center p-2 md:p-5 md:order-2">
+        {/* Camisa personalizada 2D */}
+        <section className="w-full flex flex-col items-center justify-center grow">
+          <div className="h-auto md:h-100 flex items-center justify-center">
+            <Shirt2D
+              colors={design.colors}
+              modelo={modelo}
+              shirtImage={design.shirtImage}
+              shirtImageBack={design.shirtImageBack}
+              shirtImageLeftSleeve={design.shirtImageLeftSleeve}
+              shirtImageRightSleeve={design.shirtImageRightSleeve}
+            />
+          </div>
+        </section>
+
+        {/* Botón para editar */}
+      </main>
+    </>
+  )
+}
+
+{/* VISTA 2: Formulario de Contacto */ }
+{
+  showContactForm && (
+    <>
+      <ContactForm
+        data={contactData}
+        onChange={handleContactChange}
+        onCancel={() => setShowContactForm(false)}
+        onSubmit={handleSendUniform}
+        sending={sending}
+        fieldErrors={fieldErrors}
+      />
+
+      {/* Main Content - Shirt Models Display */}
+      <main className="relative z-10 w-full md:flex-1 flex flex-col items-center p-2 md:p-5">
+        {/* Camisa personalizada 2D */}
+        <section className="w-full flex flex-col items-center justify-center grow">
+          <div className="h-auto md:h-100 flex items-center justify-center">
+            <Shirt2D
+              colors={design.colors}
+              modelo={modelo}
+              shirtImage={design.shirtImage}
+              shirtImageBack={design.shirtImageBack}
+              shirtImageLeftSleeve={design.shirtImageLeftSleeve}
+              shirtImageRightSleeve={design.shirtImageRightSleeve}
+            />
+          </div>
+        </section>
+      </main>
+    </>
+  )
+}
+    </section >
   );
 }

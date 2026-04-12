@@ -39,23 +39,23 @@ Gracias.`;
         aria-hidden="true"
       />
 
-      <div className="relative z-10 max-w-2xl bg-white rounded-2xl shadow-2xl p-8 text-center space-y-6">
+      <div className="relative z-10 w-full max-w-2xl bg-white rounded-2xl shadow-2xl p-6 md:p-8 text-center space-y-6 mx-auto">
         {/* Título de éxito */}
         <div className="space-y-2">
-          <h1 className="text-4xl font-bold text-green-600">
+          <h1 className="text-2xl md:text-4xl font-bold text-green-600">
             ¡Uniforme Enviado con Éxito! ✓
           </h1>
-          <p className="text-gray-600 text-lg">
+          <p className="text-gray-600 text-base md:text-lg">
             Tu pedido ha sido registrado correctamente.
           </p>
         </div>
 
         {/* Datos del cliente */}
-        <div className="bg-purple-50 rounded-lg p-6 text-left space-y-3">
-          <h3 className="font-bold text-lg text-purple-700">
+        <div className="bg-purple-50 rounded-lg p-4 md:p-6 text-left space-y-3">
+          <h3 className="font-bold text-base md:text-lg text-purple-700">
             Datos del cliente:
           </h3>
-          <div className="space-y-2 text-sm">
+          <div className="space-y-2 text-xs md:text-sm">
             <p>
               <strong>Nombre:</strong> {clientData.name || "N/A"}
             </p>
@@ -69,16 +69,16 @@ Gracias.`;
         </div>
 
         {/* Instrucciones */}
-        <div className="bg-blue-50 rounded-lg p-6 space-y-3 text-left">
-          <h3 className="font-bold text-lg text-blue-700">
+        <div className="bg-blue-50 rounded-lg p-4 md:p-6 space-y-3 text-left">
+          <h3 className="font-bold text-base md:text-lg text-blue-700">
             Próximo paso: Envía tus imágenes
           </h3>
-          <p className="text-gray-700">
+          <p className="text-sm md:text-base text-gray-700">
             Para completar tu pedido, necesitamos que envíes{" "}
             <strong>todas las imágenes, logos y diseños</strong> que utilizaste
             o subiste para tu uniforme personalizado.
           </p>
-          <ul className="list-disc list-inside space-y-1 text-sm text-gray-700">
+          <ul className="list-disc list-inside space-y-1 text-xs md:text-sm text-gray-700">
             <li>Logo de tu equipo (si lo utilizaste)</li>
             <li>Diseños personalizados</li>
             <li>Imágenes del uniforme personalizado</li>
@@ -87,20 +87,20 @@ Gracias.`;
         </div>
 
         {/* Botones */}
-        <div className="flex gap-4 flex-wrap justify-center">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <button
             onClick={handleSendEmail}
-            className="px-8 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition transform hover:scale-105 uppercase"
+            className="w-full sm:w-auto px-6 md:px-8 py-3 bg-green-600 hover:bg-green-700 text-white font-bold rounded-lg transition transform hover:scale-105 uppercase text-sm md:text-base"
           >
             📧 Enviar Correo con Imágenes
           </button>
-          {/* <button
+        </div>
+        {/* <button
             onClick={() => navigate("/")}
             className="px-8 py-3 bg-gray-400 hover:bg-gray-500 text-white font-bold rounded-lg transition transform hover:scale-105"
           >
             Volver al Inicio
           </button> */}
-        </div>
 
         {/* Nota adicional */}
         <div className="border-t pt-4 text-xs text-gray-600">

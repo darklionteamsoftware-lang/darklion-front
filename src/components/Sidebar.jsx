@@ -9,16 +9,10 @@ import {
   ArrowDownTrayIcon,
   EyeIcon,
 } from "@heroicons/react/24/outline";
-import design1 from "../assets/design/design1.png";
-import design2 from "../assets/design/design2.png";
 
 export default function Sidebar({
   colors,
   setColors,
-  design,
-  setDesign,
-  designs,
-  setDesigns,
   modelo: propModelo,
   shirtRef,
   visiblePlayerId,
@@ -32,6 +26,14 @@ export default function Sidebar({
   setNumberColor,
   numberFont,
   setNumberFont,
+  material,
+  setMaterial,
+  texture,
+  setTexture,
+  textureZones,
+  setTextureZones,
+  players,
+  setPlayers,
 }) {
   const navigate = useNavigate();
   const { modelo } = useParams();
@@ -48,53 +50,19 @@ export default function Sidebar({
   const [teamFont, setTeamFont] = useState("");
   const [playerFont, setPlayerFont] = useState("");
 
-  // players state
-  const [players, setPlayers] = useState([
-    { id: 1, name: "Maduro", gender: "I", jersey: "2", number: 1, quantity: 1 },
-    {
-      id: 2,
-      name: "Donald",
-      gender: "H",
-      jersey: "MD",
-      number: 2,
-      quantity: 2,
-    },
-    {
-      id: 3,
-      name: "Sheinbaum",
-      gender: "M",
-      jersey: "GD",
-      number: 3,
-      quantity: 3,
-    },
-    { id: 4, name: "Amlo", gender: "H", jersey: "XL", number: 21, quantity: 4 },
-    {
-      id: 5,
-      name: "Fernando",
-      gender: "I",
-      jersey: "4",
-      number: 10,
-      quantity: 5,
-    },
-  ]);
-
   // Cargar datos si vienen del estado (al regresar desde SelectedData)
   useEffect(() => {
     if (locationState?.design) {
       const design = locationState.design;
       setFabricType(design.fabricType || "");
-      setDesign(design.design || "");
-      setDesigns(
-        design.designs || {
-          torso: { design: "", visible: false },
-          back: { design: "", visible: false },
-          manga_izquierda: { design: "", visible: false },
-          manga_derecha: { design: "", visible: false },
-          collar: { design: "", visible: false },
-        }
-      );
       setColors(
-        design.colors || { torso: "", back: "", manga_izquierda: "", manga_derecha: "", collar: "" },
+        design.colors || {
+          torso: "",
+          back: "",
+          manga_izquierda: "",
+          manga_derecha: "",
+          collar: "",
+        },
       );
       setTeamName(design.teamName || "");
       setPlayerNameField(design.playerName || "");
@@ -123,6 +91,7 @@ export default function Sidebar({
     if (shirtRef?.current?.captureImageBothSides) {
       try {
         const images = await shirtRef.current.captureImageBothSides(true); // hidePlayerText = true
+        // Mapeo correcto de nombres: 3D genera -> 2D espera
         shirtImage = images.frente;
         shirtImageBack = images.atras;
         shirtImageLeftSleeve = images.mangaIzquierda;
@@ -141,8 +110,7 @@ export default function Sidebar({
 
     const designData = {
       fabricType,
-      design,
-      designs,
+      material,
       colors,
       teamName,
       playerName: playerNameField,
@@ -157,6 +125,8 @@ export default function Sidebar({
       shirtImageBack, // Vista trasera
       shirtImageLeftSleeve, // Manga izquierda
       shirtImageRightSleeve, // Manga derecha
+      texture,
+      textureZones,
     };
     console.log("Jugadores que se envían desde Sidebar:", players);
     console.log(
@@ -185,43 +155,170 @@ export default function Sidebar({
       "
     >
       <nav className="space-y-6 ">
-        <Section title="Tipos de Tela">
-          {["Microfibra", "Poliester", "Nylon", "Dry-Fit"].map((t) => (
+        <Section title="Texturas">
+          {[
+            { id: "lisa", label: "Clásico" },
+            { id: "deportiva", label: "Velocidad" },
+            { id: "mesh", label: "Transpirable" },
+            { id: "microperforada", label: "AeroFlow" },
+            { id: "carbono", label: "Carbono Tech" },
+            { id: "lineas-pro", label: "Pulse Lines" },
+            { id: "ondas", label: "Wave Motion" },
+            { id: "grid-pro", label: "Wave Motion" },
+            { id: "diamond-pro", label: "Diamond Pro" },
+            { id: "wave-flow", label: "Wave Flow" },
+            { id: "hex-pro", label: "Hex Pro" },
+            { id: "carbon-pro", label: "Carbon Pro" },
+            { id: "dot-matrix", label: "Dot Matrix" },
+            { id: "speed-lines", label: "Speed Lines" },
+            { id: "grid-elite", label: "Grid Elite" },
+          ].map((t) => (
             <OptionButton
-              key={t}
-              text={t}
-              selected={fabricType === t}
-              onClick={() => setFabricType(t)}
+              key={t.id}
+              text={t.label}
+              selected={material === t.id}
+              onClick={() => setMaterial(t.id)}
             />
           ))}
         </Section>
 
         <Section title="Diseños">
-          <OptionButton
-            text="Sin Diseño"
-            selected={design === ""}
-            onClick={() => setDesign("")}
-          />
-          {[design1, design2].map((src) => (
-            <img
-              key={src}
-              src={src}
-              alt="Diseño"
-              className={`w-full rounded-lg cursor-pointer ${design === src ? "ring-2 ring-purple-500" : ""}`}
-              onClick={() => setDesign(src)}
-            />
-          ))}
+          <div className="col-span-2 space-y-4">
+            <div className="flex items-center justify-between bg-gray-100 p-2 rounded-lg">
+              <span className="text-sm font-medium">Activar Diseño</span>
+              <button
+                onClick={() => setTexture((t) => ({ ...t, active: !t.active }))}
+                className={`w-12 h-6 rounded-full transition-colors duration-200 ${texture.active ? "bg-purple-600" : "bg-gray-300"}`}
+              >
+                <div
+                  className={`w-4 h-4 bg-white rounded-full shadow transition-transform duration-200 transform ${texture.active ? "translate-x-7" : "translate-x-1"}`}
+                />
+              </button>
+            </div>
+
+            {texture.active && (
+              <>
+                <div className="grid grid-cols-2 gap-2">
+                  {[
+                    // 🔹 Básico
+                    { id: "none", label: "Ninguna" },
+
+                    // 🟦 RAYAS (mismo comportamiento visual)
+                    { id: "rayas-verticales", label: "Rayas Verticales" },
+                    { id: "rayas-horizontales", label: "Rayas Horizontales" },
+                    { id: "juventus", label: "Rayas Clásicas" },
+                    { id: "psg", label: "Franja Central" },
+                    { id: "ajax", label: "Franja Vertical" },
+                    // { id: "rayas-medium", label: "Rayas Medias" },
+                    {
+                      id: "rayas-verticales-desplazadas",
+                      label: "Rayas Desplazadas",
+                    },
+
+                    // 🌈 DEGRADADOS / TRANSICIONES
+                    { id: "degradado", label: "Degradado" },
+                    { id: "adidas-gradient", label: "Gradient Flow" },
+                    { id: "geometric-fade-kit", label: "Fade Geométrico" },
+                    { id: "gradient-striped-kit", label: "Rayas + Degradado" },
+
+                    // 🔺 GEOMÉTRICOS
+                    { id: "zigzag", label: "Zigzag" },
+                    { id: "hexagonal", label: "Hexágonos" },
+                    { id: "triangles", label: "Triángulos" },
+
+                    // 🎯 DINÁMICOS / ENERGÍA (tipo Nike)
+                    { id: "nike-diagonal", label: "Diagonal" },
+                    { id: "nike-strike", label: "Strike Lines" },
+                    { id: "adidas-training", label: "Training Lines" },
+
+                    // 🟩 ORGÁNICOS
+
+                    // 🧩 ESPECIALES
+                    { id: "split", label: "Mitad y Mitad" },
+                  ].map((t) => (
+                    <button
+                      key={t.id}
+                      onClick={() =>
+                        setTexture((prev) => ({ ...prev, type: t.id }))
+                      }
+                      className={`text-xs p-2 rounded border ${texture.type === t.id ? "bg-purple-100 border-purple-500" : "bg-white border-gray-200"}`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="space-y-2">
+                  <label className="text-xs font-semibold text-gray-700">
+                    Color Primario
+                  </label>
+                  <ColorPalette
+                    selected={texture.primaryColor}
+                    onSelect={(c) =>
+                      setTexture((prev) => ({ ...prev, primaryColor: c }))
+                    }
+                  />
+                </div>
+
+
+
+                <div className="space-y-2">
+                  <label className="text-xs font-semibold text-gray-700">
+                    Color Secundario
+                  </label>
+                  <ColorPalette
+                    selected={texture.secondaryColor}
+                    onSelect={(c) =>
+                      setTexture((prev) => ({ ...prev, secondaryColor: c }))
+                    }
+                  />
+                </div>
+
+                <div className="col-span-2 space-y-2 py-2 border-y border-gray-100">
+                  <label className="text-xs font-bold text-gray-700 uppercase">
+                    Zonas de Aplicación del Diseño
+                  </label>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {[
+                      { id: "frente", label: "Frente" },
+                      { id: "espalda", label: "Espalda" },
+                      { id: "cuello", label: "Cuello" },
+                      { id: "manga_izquierda", label: "Manga Izq." },
+                      { id: "manga_derecha", label: "Manga Der." },
+                    ].map((z) => (
+                      <div
+                        key={z.id}
+                        className="flex items-center justify-between bg-white p-1.5 rounded-md border border-gray-200 shadow-sm"
+                      >
+                        <span className="text-[10px] font-bold text-gray-600 uppercase">
+                          {z.label}
+                        </span>
+                        <button
+                          onClick={() =>
+                            setTextureZones((prev) => ({
+                              ...prev,
+                              [z.id]: !prev[z.id],
+                            }))
+                          }
+                          className={`w-8 h-4 rounded-full transition-colors duration-200 ${textureZones[z.id] ? "bg-purple-600" : "bg-gray-300"}`}
+                        >
+                          <div
+                            className={`w-2.5 h-2.5 bg-white rounded-full shadow transition-transform duration-200 transform ${textureZones[z.id] ? "translate-x-4.5" : "translate-x-1"}`}
+                          />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
         </Section>
 
         <Section title="Frente">
           <ColorPalette
             selected={colors.torso}
             onSelect={(c) => setColors((p) => ({ ...p, torso: c }))}
-          />
-          <DesignToggle
-            part="torso"
-            designs={designs}
-            setDesigns={setDesigns}
           />
         </Section>
 
@@ -230,50 +327,26 @@ export default function Sidebar({
             selected={colors.back}
             onSelect={(c) => setColors((p) => ({ ...p, back: c }))}
           />
-          <DesignToggle
-            part="back"
-            designs={designs}
-            setDesigns={setDesigns}
-          />
         </Section>
-
 
         <Section title="Manga Izquierda">
           <ColorPalette
             selected={colors.manga_izquierda}
             onSelect={(c) => setColors((p) => ({ ...p, manga_izquierda: c }))}
           />
-          <DesignToggle
-            part="manga_izquierda"
-            designs={designs}
-            setDesigns={setDesigns}
-          />
         </Section>
-
-
 
         <Section title="Manga Derecha">
           <ColorPalette
             selected={colors.manga_derecha}
             onSelect={(c) => setColors((p) => ({ ...p, manga_derecha: c }))}
           />
-          <DesignToggle
-            part="manga_derecha"
-            designs={designs}
-            setDesigns={setDesigns}
-          />
         </Section>
-
 
         <Section title="Cuello">
           <ColorPalette
             selected={colors.collar}
             onSelect={(c) => setColors((p) => ({ ...p, collar: c }))}
-          />
-          <DesignToggle
-            part="collar"
-            designs={designs}
-            setDesigns={setDesigns}
           />
         </Section>
 
@@ -543,11 +616,8 @@ function LogoUploadLink({ onLogoSelect }) {
     // Navega a la página de agregar logo en la misma ventana
     // navigate("/agregar-logo");
 
-    window.open(
-    "https://customer-order-screen.onrender.com/personalizador",
-  );
+    window.open("https://customer-order-screen.onrender.com/personalizador");
   };
-
 
   return (
     <div className="col-span-2 flex flex-col items-center gap-3">
@@ -870,101 +940,6 @@ function TextColor3D({ textColor, setTextColor, fontType, setFontType }) {
   );
 }
 
-// Selector de Diseño por Parte
-function DesignToggle({ part, designs, setDesigns }) {
-  const partLabels = {
-    torso: "Frente",
-    back: "Espalda",
-    manga_izquierda: "Manga Izquierda",
-    manga_derecha: "Manga Derecha",
-    sleeves: "Mangas",
-    collar: "Cuello",
-  };
-
-  const currentDesign = designs[part];
-  const partLabel = partLabels[part] || part;
-
-  const handleToggle = () => {
-    console.log(`[DesignToggle] Toggle ${part}: visible = ${!currentDesign.visible}`);
-    setDesigns((prev) => ({
-      ...prev,
-      [part]: {
-        ...prev[part],
-        visible: !prev[part].visible,
-      },
-    }));
-  };
-
-  const handleDesignSelect = (src) => {
-    console.log(`[DesignToggle] Seleccionado ${part}: ${src}`);
-    setDesigns((prev) => ({
-      ...prev,
-      [part]: {
-        ...prev[part],
-        design: src,
-        visible: true,
-      },
-    }));
-  };
-
-  return (
-    <div className="col-span-2 space-y-2 mt-3 border-t pt-2">
-      <div className="flex items-center justify-between">
-        <label className="block text-xs font-semibold text-gray-700">
-          Diseño:
-        </label>
-        <button
-          onClick={handleToggle}
-          className={`w-10 h-6 rounded-full transition-colors ${currentDesign.visible
-            ? "bg-purple-500"
-            : "bg-gray-300"
-            }`}
-          title={currentDesign.visible ? "Ocultar diseño" : "Mostrar diseño"}
-        >
-          <div
-            className={`w-5 h-5 rounded-full bg-white transition-transform ${currentDesign.visible ? "translate-x-4" : "translate-x-0"
-              }`}
-          />
-        </button>
-      </div>
-
-      {currentDesign.visible && (
-        <div className="flex gap-2 flex-col">
-          <button
-            onClick={() => {
-              console.log(`[DesignToggle] "Sin Diseño" clicked para ${part}`);
-              setDesigns((prev) => ({
-                ...prev,
-                [part]: { design: "", visible: true },
-              }));
-            }}
-            className={`text-xs py-1 px-2 rounded font-medium ${currentDesign.design === ""
-              ? "bg-purple-500 text-white"
-              : "bg-gray-200 text-gray-700"
-              }`}
-          >
-            Sin Diseño
-          </button>
-          <div className="flex gap-2">
-            {[design1, design2].map((src) => (
-              <img
-                key={src}
-                src={src}
-                alt="Diseño"
-                className={`w-12 h-12 rounded cursor-pointer border-2 ${currentDesign.design === src
-                  ? "ring-2 ring-purple-500 border-purple-500"
-                  : "border-gray-200"
-                  }`}
-                onClick={() => handleDesignSelect(src)}
-              />
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
 // Players Section
 
 function PlayersSection({
@@ -1080,8 +1055,8 @@ function PlayersSection({
                 handleToggleEye(player);
               }}
               className={`p-2 rounded-lg shadow cursor-pointer transition-colors ${visiblePlayerId === player.id
-                ? "bg-blue-500 text-white"
-                : "bg-personalizado-click"
+                  ? "bg-blue-500 text-white"
+                  : "bg-personalizado-click"
                 }`}
             >
               <EyeIcon className="w-5 h-5" />
