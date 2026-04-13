@@ -245,18 +245,26 @@ async function generateComposedTexture(
           break;
         }
         case "hexagonal": {
-          const size = 30;
-          const gap = 5;
-          ctx.fillStyle = primaryColor;
-          for (let y = ry; y < ry + rh + size; y += size * 1.5) {
-            for (let x = rx; x < rx + rw + size; x += size * 1.732) {
-              const offset =
-                (Math.floor(y / (size * 1.5)) % 2) * ((size * 1.732) / 2);
-              drawHex(ctx, x + offset, y, size - gap);
-            }
-          }
-          break;
-        }
+  const size = 30;
+  const gap = 5;
+
+  for (let row = 0, y = ry; y < ry + rh + size; row++, y += size * 1.5) {
+    for (
+      let col = 0, x = rx;
+      x < rx + rw + size;
+      col++, x += size * 1.732
+    ) {
+      const offset = (row % 2) * ((size * 1.732) / 2);
+
+      // Alternar colores
+      ctx.fillStyle =
+        (row + col) % 2 === 0 ? primaryColor : secondaryColor;
+
+      drawHex(ctx, x + offset, y, size - gap);
+    }
+  }
+  break;
+}
 
         case "juventus": {
           const stripeWidth = 20;
@@ -343,7 +351,7 @@ async function generateComposedTexture(
           ctx.fillRect(rx, ry, rw, rh);
 
           // Franja central → color primario
-          const stripeWidth = rw * 0.35;
+          const stripeWidth = rw * 0.40;
           ctx.fillStyle = primaryColor;
           ctx.fillRect(rx + rw / 2 - stripeWidth / 2, ry, stripeWidth, rh);
 
@@ -529,6 +537,198 @@ async function generateComposedTexture(
 
           break;
         }
+        
+case "pinstripe-double-fabric": {
+  ctx.fillStyle = primaryColor;
+  ctx.fillRect(rx, ry, rw, rh);
+
+  const spacing = 18;
+
+  for (let x = rx; x < rx + rw; x += spacing) {
+    const jitter = (Math.random() - 0.5) * 0.6;
+
+    // halos suaves
+    ctx.strokeStyle = secondaryColor;
+    ctx.globalAlpha = 0.12;
+    ctx.lineWidth = 2.5;
+
+    ctx.beginPath();
+    ctx.moveTo(x - 1.5 + jitter, ry);
+    ctx.lineTo(x - 1.5 + jitter, ry + rh);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x + 1.5 + jitter, ry);
+    ctx.lineTo(x + 1.5 + jitter, ry + rh);
+    ctx.stroke();
+
+    // núcleo
+    ctx.globalAlpha = 0.55;
+    ctx.lineWidth = 1;
+
+    ctx.beginPath();
+    ctx.moveTo(x + jitter, ry);
+    ctx.lineTo(x + jitter, ry + rh);
+    ctx.stroke();
+  }
+
+  ctx.globalAlpha = 1;
+
+  // micro textura tela
+  for (let i = 0; i < 500; i++) {
+    const x = rx + Math.random() * rw;
+    const y = ry + Math.random() * rh;
+
+    ctx.fillStyle = "rgba(0,0,0,0.025)";
+    ctx.fillRect(x, y, 1, 1);
+  }
+
+  break;
+}
+
+case "energy-smoke-fade": {
+  // Gradiente base (negro a secundario)
+  const grad = ctx.createLinearGradient(rx, ry, rx, ry + rh);
+  grad.addColorStop(0, primaryColor);
+  grad.addColorStop(1, secondaryColor);
+
+  ctx.fillStyle = grad;
+  ctx.fillRect(rx, ry, rw, rh);
+
+  // Crear patrón orgánico
+  const patternCanvas = document.createElement("canvas");
+  patternCanvas.width = 120;
+  patternCanvas.height = 120;
+  const pctx = patternCanvas.getContext("2d");
+
+  // curvas tipo humo
+  for (let i = 0; i < 25; i++) {
+    pctx.beginPath();
+
+    const startX = Math.random() * 120;
+    const startY = Math.random() * 120;
+
+    pctx.moveTo(startX, startY);
+
+    for (let j = 0; j < 3; j++) {
+      pctx.bezierCurveTo(
+        Math.random() * 120,
+        Math.random() * 120,
+        Math.random() * 120,
+        Math.random() * 120,
+        Math.random() * 120,
+        Math.random() * 120
+      );
+    }
+
+    pctx.strokeStyle = secondaryColor;
+    pctx.globalAlpha = 0.15;
+    pctx.lineWidth = 1.2;
+    pctx.stroke();
+  }
+
+  const pattern = ctx.createPattern(patternCanvas, "repeat");
+
+  // Aplicar textura más fuerte abajo
+  const fadeHeight = rh * 0.7;
+
+  ctx.save();
+  ctx.globalAlpha = 0.6;
+  ctx.fillStyle = pattern;
+  ctx.fillRect(rx, ry + rh - fadeHeight, rw, fadeHeight);
+
+  // Fade para que desaparezca hacia arriba
+  const fadeGrad = ctx.createLinearGradient(
+    rx,
+    ry + rh - fadeHeight,
+    rx,
+    ry + rh
+  );
+
+  fadeGrad.addColorStop(0, "rgba(0,0,0,0)");
+  fadeGrad.addColorStop(1, "rgba(0,0,0,0.4)");
+
+  ctx.fillStyle = fadeGrad;
+  ctx.fillRect(rx, ry + rh - fadeHeight, rw, fadeHeight);
+
+  ctx.restore();
+
+  break;
+}
+case "energy-flow-lines": {
+  // Gradiente base
+  const grad = ctx.createLinearGradient(rx, ry, rx, ry + rh);
+  grad.addColorStop(0, primaryColor);
+  grad.addColorStop(1, secondaryColor);
+
+  ctx.fillStyle = grad;
+  ctx.fillRect(rx, ry, rw, rh);
+
+  // Canvas patrón
+  const patternCanvas = document.createElement("canvas");
+  patternCanvas.width = 140;
+  patternCanvas.height = 140;
+  const pctx = patternCanvas.getContext("2d");
+
+  // líneas tipo "olas / marble"
+  for (let i = 0; i < 35; i++) {
+    let x = Math.random() * 140;
+    let y = Math.random() * 140;
+
+    pctx.beginPath();
+    pctx.moveTo(x, y);
+
+    for (let j = 0; j < 6; j++) {
+      x += (Math.random() - 0.5) * 30;
+      y += (Math.random() - 0.5) * 20;
+
+      pctx.quadraticCurveTo(
+        x + (Math.random() - 0.5) * 20,
+        y + (Math.random() - 0.5) * 20,
+        x,
+        y
+      );
+    }
+
+    pctx.strokeStyle = secondaryColor;
+    pctx.globalAlpha = 0.12;
+    pctx.lineWidth = 1.2;
+    pctx.stroke();
+  }
+
+  const pattern = ctx.createPattern(patternCanvas, "repeat");
+
+  // Aplicar más fuerte abajo
+  const fadeHeight = rh * 0.75;
+
+  ctx.save();
+  ctx.globalAlpha = 0.7;
+  ctx.fillStyle = pattern;
+  ctx.fillRect(rx, ry + rh - fadeHeight, rw, fadeHeight);
+
+  // Fade superior
+  const fadeGrad = ctx.createLinearGradient(
+    rx,
+    ry + rh - fadeHeight,
+    rx,
+    ry + rh
+  );
+
+  fadeGrad.addColorStop(0, "rgba(0,0,0,0)");
+  fadeGrad.addColorStop(1, "rgba(0,0,0,0.45)");
+
+  ctx.fillStyle = fadeGrad;
+  ctx.fillRect(rx, ry + rh - fadeHeight, rw, fadeHeight);
+
+  ctx.restore();
+
+  break;
+}
+
+
+
+
+
 
         default:
           break;

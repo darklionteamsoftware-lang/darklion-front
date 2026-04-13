@@ -235,6 +235,11 @@ export default function Sidebar({
 
                     // 🧩 ESPECIALES
                     { id: "split", label: "Mitad y Mitad" },
+
+                    { id: "pinstripe-double-fabric", label: "Rayas Doble Tela" },
+                    { id: "energy-smoke-fade", label: "Humo Energético (Fade)" },
+                    { id: "energy-flow-lines", label: "Humo Energético (Intenso)" },
+
                   ].map((t) => (
                     <button
                       key={t.id}
